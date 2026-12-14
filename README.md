@@ -1,5 +1,7 @@
 # Rich-club normalization when swaps stall
 
+[**Try the swap calculator**](https://infinityscroll.github.io/uniform-rich-club/) · [See the 27 movie cases](pyg/MOVIES.md) · [Check the sparse example](pyg/SPARSE.md)
+
 A Python and C++ research prototype for simple undirected NetworkX graphs. The main question is whether high-degree vertices are unusually interconnected. The comparison population gives equal weight to every labeled graph with the observed degree at each vertex. Connectivity is unrestricted. Edge attributes are ignored.
 
 **An unmodified NetworkX 3.7 run reached its swap limit on 1,308 of 2,500 movie graphs. The new function returned a finite curve on all 2,500.** Most of the failed inputs were simple. For 974 the degree information alone fixed every measured score. Of the remaining 334, the default implementation used direct counts for 211 and the sampler for 123. Those 334 rows span 146 different residual degree lists. No one has established that these benchmarks reflect the prevalence of the problem in production.
@@ -69,6 +71,8 @@ The [initial design](DESIGN.md) specified a degree-only primary split and an exp
 In [seven rows](summary.json) the exact uniform upper tail and stationary upper tail of an uncapped walk that counts only successful swaps fall on opposite sides of 5%. All were primary splits. Six rows share a five-clique and a separate edge after stripping fixed vertices, giving 1/21 versus 1/9. One has a seven-clique and a separate edge, giving 1/43 versus 1/13. Two shapes explain the entire finding. These are pointwise illustrations without a claim of statistical discovery across 2,500 tests. NetworkX itself reports ratios. In [separate follow-ups](targets.json) its default ran out of attempts on all seven. The corrected one-ended simulations used 100,000 retained states each and fell below 5% in those particular runs.
 
 ## Reproduce and inspect
+
+* Run **node check_demo.cjs** with Node.js 18+ to check the interactive calculator against the stored counts and probabilities for all 31 curves.
 
 * Run **sh replay.sh** after installing the dependency for an offline build, integrity check, exact small-graph tests, trajectory checks and recalculation of the headline counts from included results.
 * Run **sh replay.sh exact** to recompute every exact histogram. On this Apple Silicon host a separate fresh compile and rerun took about 76 seconds for the counting step with 682 MB peak resident memory and matched the saved histogram file byte for byte. Two exploratory slower builds were stopped before completion. Improving the residual-degree ordering reduced repeated work.

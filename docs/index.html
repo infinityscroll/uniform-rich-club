@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many swaps are enough? · Uniform rich club</title>
+<meta name="description" content="Explore the exact probability of a complete rich club during degree-preserving rewiring on movie networks and constructed graphs.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f2b;--sub:#455c56;--line:#d6ddd5;--green:#006d5a;--burn:#ac431e;--paper:#f7f8f3;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1080px;margin:auto;padding-inline:24px}
+header,nav,.row,.controls,.key,.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-top:23px;padding-bottom:20px;font-size:14px}
+.brand{font-weight:700;gap:10px}
+a{color:var(--green);text-underline-offset:4px}
+nav a{text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+nav{gap:22px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,6vw,65px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:26px 0 13px}
+.intro{max-width:730px;color:var(--sub);font-size:clamp(16px,2vw,18px)}
+.frame{margin:27px 0 22px;border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden;box-shadow:0 6px 23px #23382607}
+.row{padding:17px 24px;background:#edf1e9;border-bottom:1px solid var(--line)}
+#stats,.small,footer{font-size:14px;color:var(--sub)}
+select,button,input{font:inherit;color:inherit;cursor:pointer}
+select,button{font-size:14px;background:white;padding:9px 12px;border:1px solid #bdc9c0;border-radius:8px;font-weight:600;min-height:40px}
+select{max-width:100%;padding-right:10px}
+button:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #e6972b;outline-offset:4px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 275px}
+.plot{padding:23px 26px 26px}
+h2{font-weight:650;font-size:18px;line-height:1.33;letter-spacing:-.02em}
+.key{margin:10px 0 5px;color:var(--sub);font-size:13px;gap:19px}
+.key span:before{content:"";display:inline-block;vertical-align:middle;margin-right:7px;width:18px;border-top:3px solid var(--green)}
+.key .uni:before{border-top:2px dashed #51637d}
+.key .sim:before{width:9px;height:9px;transform:rotate(45deg);background:var(--burn);border:none}
+#chart{display:block;width:100%;height:242px;touch-action:pan-y;cursor:crosshair}
+#chart text{font:12px var(--mono);fill:var(--sub)}
+aside{border-left:1px solid var(--line);padding:24px;display:grid;align-content:center;gap:22px}
+.tag{font:600 11px/1.5 var(--mono);color:var(--sub);letter-spacing:.08em;text-transform:uppercase}
+.value{font-weight:600;line-height:1.2;font-size:34px;letter-spacing:-.04em}
+#exact{color:var(--green);font-size:44px}
+#sample{color:var(--burn)}
+.record{border-top:1px solid var(--line);padding-top:18px}
+#uniform{color:#435673}
+#budget{font-weight:700;color:var(--green)}
+input{display:block;accent-color:var(--green);width:calc(100% - 38px);margin:3px 2px 9px 36px;height:26px}
+.controls{gap:7px}
+.controls button{font-size:13px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:4px 3px 23px}
+.notes p,details p{font-size:15px;color:var(--sub);margin-top:7px}
+details{border-block:1px solid var(--line);padding:18px 3px}
+summary{cursor:pointer;font-weight:650}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{padding-block:20px 36px;font-size:13px}
+@media(max-width:810px){.body{display:flex;flex-direction:column}.row{gap:8px}aside{border-left:none;border-top:1px solid var(--line);grid-template-columns:repeat(3,1fr);padding:20px;gap:12px}.record{border:0;padding:0}.value,#exact{font-size:30px}.plot{padding:20px}.notes{gap:18px}}
+@media(max-width:560px){main,header,footer{padding-inline:14px}header{font-size:13px;gap:12px;padding-block:15px 0}nav{gap:12px}.brand{gap:6px}.brand svg{width:23px}h1{margin-top:25px}.frame{margin-top:21px}.plot,.row,aside{padding:15px}.row select{width:100%}.key{gap:12px;font-size:12px}#chart{height:205px}.controls button{padding:7px 9px}.notes{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.record{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px}.record .value{font-size:24px}.small,#stats{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true" fill="#006d5a"><path d="M5 5 27 25 27 5 5 25Z" fill="none" stroke="#006d5a" stroke-width="2"/><circle cx="5" cy="5" r="4"/><circle cx="27" cy="5" r="4"/><circle cx="5" cy="25" r="4"/><circle cx="27" cy="25" r="4"/></svg>Uniform rich club</div>
+<nav><a href="https://github.com/infinityscroll/uniform-rich-club/tree/main/pyg">Code &amp; data ↗</a><a href="https://github.com/pyg-team/pytorch_geometric/pull/10947">PyG PR ↗</a></nav>
+</header>
+<main>
+<h1>How many swaps are enough?</h1>
+<p class="intro">Start with a network where every pair of high-degree vertices is connected. Randomly rewire edges while keeping each vertex’s degree fixed. How likely is that group, the rich club, to be fully connected at the end?</p>
+<noscript>Enable JavaScript to explore the curves.</noscript>
+<section class="frame" aria-label="Rewiring experiment">
+<div class="row"><select id="graph" aria-label="Choose a graph"></select><div id="stats"></div></div>
+<div class="body">
+<div class="plot">
+<h2>Probability of a complete rich club</h2>
+<div class="key"><span>Exact</span><span class="uni">Uniform</span><span class="sim">CPU runs at default</span></div>
+<svg id="chart" role="img" aria-label="Probability by number of attempts"></svg>
+<label for="steps">Swap attempts &nbsp;<output id="budget" for="steps"></output></label>
+<input type="range" id="steps" min="0" step="1">
+<div class="controls"><button id="zero">Start</button><button id="reset">PR default</button><button id="near">Within 1 point</button></div>
+</div>
+<aside>
+<div aria-live="polite"><div class="tag">Exact endpoint</div><div class="value" id="exact"></div><div class="small" id="gap"></div></div>
+<div><div class="tag">Uniform reference</div><div class="value" id="uniform"></div><div class="small" id="fraction"></div></div>
+<div class="record"><div class="tag">Recorded at default</div><div class="value" id="sample"></div><div class="small" id="observed"></div></div>
+</aside>
+</div>
+</section>
+<div class="notes"><div><h2>Where the attempts go</h2><p id="story"></p></div><div><h2>Reading the comparison</h2><p>The <a href="https://github.com/pyg-team/pytorch_geometric/pull/10947">proposed PyG routine</a> tries ten swaps per edge, counting rejected attempts. Its authors flag that a finite run can differ from uniform. The diamond shows recorded runs of their CPU loop at that fixed budget.</p></div></div>
+<details>
+<summary>How the exact curve works</summary>
+<p id="math"></p>
+<p>At <i>t</i> attempts the probability is <code>[1 + (u − 1)(1 − u/m²)ᵗ] / u</code>. Uniform gives equal weight to every labeled simple graph with the same degrees. “Within 1 point” finds the first step within one percentage point of that reference for this event. Other statistics may take longer.</p>
+<p>The curve applies to <a href="https://github.com/infinityscroll/uniform-rich-club/blob/main/pyg/MOVIES.md">27 of 2,500 movie benchmark rows</a> across 11 graph types. Repeated rows can share a graph type. The <a href="https://github.com/infinityscroll/uniform-rich-club/blob/main/pyg/SPARSE.md">sparse example</a> and other constructed graphs are separate checks.</p>
+</details>
+</main>
+<footer>Jitendra Prajapati initiated the investigation. OpenAI Codex developed the algorithms, proofs, code, tests and this interactive explanation. Independent research prototype.</footer>
+<script id="model">
+const cases = [{"label": "IMDB-MULTI #387", "n": 12, "m": 60, "a": 3, "c": 7, "threshold": 8, "draws": 5000, "count": 2091}, {"label": "IMDB-BINARY #89", "n": 15, "m": 97, "a": 4, "c": 9, "threshold": 10, "draws": 5000, "count": 1593}, {"label": "IMDB-BINARY #146", "n": 12, "m": 56, "a": 5, "c": 5, "threshold": 6, "draws": 5000, "count": 348}, {"label": "IMDB-BINARY #186", "n": 15, "m": 97, "a": 4, "c": 9, "threshold": 10, "draws": 5000, "count": 1581}, {"label": "IMDB-BINARY #270", "n": 12, "m": 56, "a": 5, "c": 5, "threshold": 6, "draws": 5000, "count": 329}, {"label": "IMDB-BINARY #349", "n": 15, "m": 97, "a": 4, "c": 9, "threshold": 10, "draws": 5000, "count": 1573}, {"label": "IMDB-BINARY #376", "n": 15, "m": 97, "a": 4, "c": 9, "threshold": 10, "draws": 5000, "count": 1620}, {"label": "IMDB-BINARY #398", "n": 12, "m": 56, "a": 5, "c": 5, "threshold": 6, "draws": 5000, "count": 369}, {"label": "IMDB-BINARY #467", "n": 15, "m": 97, "a": 4, "c": 9, "threshold": 10, "draws": 5000, "count": 1618}, {"label": "IMDB-MULTI #134", "n": 8, "m": 18, "a": 5, "c": 1, "threshold": 2, "draws": 5000, "count": 245}, {"label": "IMDB-MULTI #185", "n": 7, "m": 13, "a": 4, "c": 1, "threshold": 2, "draws": 5000, "count": 379}, {"label": "IMDB-MULTI #446", "n": 7, "m": 13, "a": 4, "c": 1, "threshold": 2, "draws": 5000, "count": 334}, {"label": "IMDB-MULTI #455", "n": 7, "m": 13, "a": 4, "c": 1, "threshold": 2, "draws": 5000, "count": 385}, {"label": "IMDB-MULTI #480", "n": 7, "m": 13, "a": 4, "c": 1, "threshold": 2, "draws": 5000, "count": 353}, {"label": "IMDB-MULTI #500", "n": 9, "m": 28, "a": 4, "c": 3, "threshold": 4, "draws": 5000, "count": 409}, {"label": "IMDB-MULTI #606", "n": 8, "m": 18, "a": 5, "c": 1, "threshold": 2, "draws": 5000, "count": 242}, {"label": "IMDB-MULTI #742", "n": 7, "m": 15, "a": 3, "c": 2, "threshold": 3, "draws": 5000, "count": 728}, {"label": "IMDB-MULTI #880", "n": 8, "m": 18, "a": 5, "c": 1, "threshold": 2, "draws": 5000, "count": 239}, {"label": "IMDB-MULTI #1058", "n": 10, "m": 39, "a": 3, "c": 5, "threshold": 6, "draws": 5000, "count": 1464}, {"label": "IMDB-MULTI #1130", "n": 10, "m": 37, "a": 4, "c": 4, "threshold": 5, "draws": 5000, "count": 520}, {"label": "IMDB-MULTI #1142", "n": 15, "m": 97, "a": 4, "c": 9, "threshold": 10, "draws": 5000, "count": 1588}, {"label": "IMDB-MULTI #1343", "n": 11, "m": 47, "a": 4, "c": 5, "threshold": 6, "draws": 5000, "count": 689}, {"label": "IMDB-MULTI #1361", "n": 10, "m": 37, "a": 4, "c": 4, "threshold": 5, "draws": 5000, "count": 516}, {"label": "IMDB-MULTI #1396", "n": 11, "m": 47, "a": 4, "c": 5, "threshold": 6, "draws": 5000, "count": 709}, {"label": "IMDB-MULTI #1453", "n": 13, "m": 64, "a": 7, "c": 4, "threshold": 5, "draws": 5000, "count": 126}, {"label": "IMDB-MULTI #1477", "n": 7, "m": 15, "a": 3, "c": 2, "threshold": 3, "draws": 5000, "count": 773}, {"label": "IMDB-MULTI #1485", "n": 15, "m": 97, "a": 4, "c": 9, "threshold": 10, "draws": 5000, "count": 1653}, {"label": "Universal vertices · 0", "n": 7, "m": 11, "a": 5, "c": 0, "threshold": 1, "draws": 2000, "count": 96}, {"label": "Universal vertices · 8", "n": 15, "m": 95, "a": 5, "c": 8, "threshold": 9, "draws": 2000, "count": 263}, {"label": "Universal vertices · 32", "n": 39, "m": 731, "a": 5, "c": 32, "threshold": 33, "draws": 2000, "count": 1496}, {"label": "Sparse · two hubs + 706 leaves", "n": 715, "m": 732, "a": 5, "c": 2, "threshold": 3, "draws": 2000, "count": 1539, "sparse": true}];
+function model(row){
+  const u=1+row.a*(row.a-1), base=1/u, decay=Math.log1p(-u/(row.m*row.m));
+  const probability=t=>base+(1-base)*Math.exp(t*decay);
+  const near=Math.ceil(Math.log(.01/(1-base))/decay);
+  return {u,base,probability,near,budget:10*row.m,max:Math.max(20*row.m,Math.ceil(near*1.2))};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), pct=p=>(100*p).toFixed(2)+'%';
+const graph=$('graph'),steps=$('steps'),svg=$('chart');
+let row,calc,group;
+cases.forEach((r,i)=>{
+  const name=i===0?'Featured graph':r.label.startsWith('IMDB')?r.label.split(' ')[0]:'Constructed graphs';
+  if(group?.label!==name){group=document.createElement('optgroup');group.label=name;graph.append(group)}
+  group.append(new Option(r.label,i));
+});
+function choose(i){
+  row=cases[i];calc=model(row);graph.value=i;
+  steps.max=calc.max;
+  $('stats').textContent=row.n+' vertices · '+row.m+' edges · club degree > '+row.threshold;
+  $('uniform').textContent=pct(calc.base);
+  $('fraction').textContent='1 in '+calc.u+' core configurations';
+  $('sample').textContent=pct(row.count/row.draws);
+  $('observed').textContent=fmt(row.count)+' of '+fmt(row.draws)+' CPU runs at '+fmt(calc.budget)+' attempts';
+  $('reset').textContent='Default · '+fmt(calc.budget);
+  $('story').textContent=row.sparse?'About 23% of attempts succeed, mostly by exchanging leaves. Only 1.65 of the 7,320 attempts on average pick two edges inside the seven-vertex core.':row.c?
+    (row.c===1?'One vertex is connected to every other vertex. Its edges are fixed. ':row.c+' vertices touch every other vertex. All their edges are fixed. ')+
+    'Only '+(row.a*(row.a-1)/2+1)+' of '+row.m+' edges remain in the core. Both proposed edges must come from that core for a swap to succeed.':
+    'All 11 edges lie in the core. An attempt can still fail if it picks the same edge twice or would produce a loop or duplicate edge.';
+  $('math').textContent='The core starts with '+row.a+' mutually connected vertices and a separate pair. Of u = '+calc.u+' possible core configurations, just one has a complete rich club. With m = '+row.m+' edges, each attempt leaves that configuration with probability (u − 1)/m² and returns from any other with probability 1/m².';
+  move(calc.budget);
+}
+function move(t){steps.value=t;render()}
+function render(){
+  const t=Number(steps.value),p=calc.probability(t),gap=(p-calc.base)*100;
+  $('budget').textContent=fmt(t);
+  $('exact').textContent=pct(p);
+  $('gap').textContent=gap<.005?'Under 0.01 points above uniform':gap.toFixed(2)+' percentage points above uniform';
+  for(const [id,target] of [['zero',0],['reset',calc.budget],['near',calc.near]])$(id).setAttribute('aria-pressed',t===target);
+  const W=svg.clientWidth,H=svg.clientHeight,left=44,right=W-10,bottom=H-28;
+  const x=i=>left+(right-left)*i/calc.max,y=v=>bottom-(bottom-14)*v;
+  let parts=[];
+  for(const v of [0,.25,.5,.75,1]){
+    parts.push('<path d="M'+left+' '+y(v)+' H'+right+'" stroke="#e2e8e1"/><text text-anchor="end" x="'+(left-7)+'" y="'+(y(v)+4)+'">'+v*100+'%</text>');
+  }
+  for(const f of [0,.5,1]){
+    const tick=Math.round(f*calc.max);
+    parts.push('<text x="'+x(tick)+'" y="'+(H-8)+'" text-anchor="'+(f===1?'end':f?'middle':'start')+'">'+fmt(tick)+'</text>');
+  }
+  const path=Array.from({length:501},(_,j)=>{let i=calc.max*j/500;return x(i)+','+y(calc.probability(i))}).join(' ');
+  const uY=y(calc.base),sX=x(calc.budget),sY=y(row.count/row.draws);
+  parts.push('<polygon points="'+left+','+uY+' '+path+' '+right+','+uY+'" fill="#e1f3eb"/>',
+   '<path d="M'+left+' '+uY+' H'+right+'" stroke="#51637d" stroke-dasharray="6 4" stroke-width="2"/>',
+   '<polyline points="'+path+'" stroke="#006d5a" stroke-width="2.8" fill="none"/>',
+   '<path d="M'+x(t)+' '+y(p)+' V'+bottom+'" stroke="#006d5a" stroke-dasharray="3 3"/>',
+   '<circle cx="'+x(t)+'" cy="'+y(p)+'" r="8" fill="#fff" stroke="#006d5a" stroke-width="2.7"/>',
+   '<path d="M0 -6 L6 0 0 6 -6 0Z" transform="translate('+sX+' '+sY+')" fill="#ac431e" stroke="white" stroke-width="1.3"/>');
+  svg.innerHTML=parts.join('');
+  svg.setAttribute('aria-label',row.label+', probability after '+fmt(t)+' attempts is '+pct(p)+', uniform reference '+pct(calc.base));
+}
+graph.onchange=()=>choose(+graph.value);
+steps.oninput=render;
+$('zero').onclick=()=>move(0);
+$('reset').onclick=()=>move(calc.budget);
+$('near').onclick=()=>move(calc.near);
+svg.onclick=e=>move(Math.round((e.clientX-svg.getBoundingClientRect().left-44)/(svg.clientWidth-54)*calc.max));
+window.addEventListener('resize',render);
+choose(0);
+</script>
+</body>
+</html>
