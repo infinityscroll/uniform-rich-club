@@ -1,0 +1,13 @@
+{
+  "scope": "Follow-up motivated by seven previously identified threshold crossings for a different Markov law. Recheck both complete TU movie datasets independently for the specific family below.",
+  "family": "c universal vertices joined to the disjoint union of a clique of size a>=3 and an edge.",
+  "threshold": "Degree strictly greater than c+1.",
+  "primary": "Exact endpoint probability of a complete rich club at t=10m under the PR proposal law, and exact uniform probability.",
+  "validation": "Run the pinned CPU loop for 5000 fresh draws on every matching row, with no filtering by endpoint effect. Data repetitions are not independent networks.",
+  "seed": 1094900,
+  "draws": 5000,
+  "archives": {
+    "IMDB-BINARY": "b291ec8b26d85c70faa2ba0a2433e1f407ed2ef5d0fc072d36b9a95e49a1bb27",
+    "IMDB-MULTI": "a4a302149ebf4c76fa1f0fb108baff89fcbf9d35de306b18f27a8419b9a1a690"
+  }
+}

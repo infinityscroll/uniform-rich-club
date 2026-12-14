@@ -1,0 +1,15 @@
+{
+  "pr": "https://github.com/pyg-team/pytorch_geometric/pull/10947",
+  "head": "5022205cc0fe677f78b55d76cbe636f3974afc9a",
+  "source": "https://raw.githubusercontent.com/Raptorly1/pytorch_geometric/5022205cc0fe677f78b55d76cbe636f3974afc9a/torch_geometric/utils/augmentation.py",
+  "sha256": "7d09230c65d0b8b0a3c29e7fdaa0f31a861f4759e763522025572e47fccaec69",
+  "setting": "Original torch CPU draw loop on sorted undirected simple edge lists. No loops, forbidden pairs or directed edges.",
+  "c": [0,8,32],
+  "initial": "c universal vertices joined to the disjoint union of a 5-clique and one edge",
+  "draws": 2000,
+  "seed": 1094700,
+  "methods": ["pr", "same_law", "residual"],
+  "timing": "Time each independent block of 200 calls after five warmups per method. Rotate method order. Preformed input copy outside timer. Charge reduction, random draws, original swap loop and restoration. Exclude tensor conversion and outer wrappers throughout.",
+  "validation": "Every output checked against the complete realization catalogue. Compare event rate to finite-step theory for all nine arms. One-sided analytical counterexample is independent of simulation.",
+  "warning": "The revised trial budget in residual changes the finite output distribution. same_law is a separately tested implementation intended to preserve it."
+}

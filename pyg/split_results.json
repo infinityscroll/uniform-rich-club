@@ -1,0 +1,6 @@
+{
+  "graphs": 1074,
+  "graph_threshold_pairs": 5305,
+  "smaller_projection_with_a_valid_move": 270,
+  "extra_9_node_checks": 21
+}

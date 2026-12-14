@@ -1,0 +1,14 @@
+{
+  "parent_plan": "plan.json",
+  "description": "Follow-up constructed after the first three cases. Two adjacent hubs joined with all seven core vertices, plus L distinct leaves at each hub.",
+  "L": 353,
+  "draws": 2000,
+  "seed": 1094800,
+  "methods": ["pr", "core_projection", "residual_budget"],
+  "initial": "Core is the disjoint union of a 5-clique and an edge, hub 0 owns leaves 9 through 8+L and hub 1 owns the rest.",
+  "pr": "The original unmodified PR swap loop runs on all m edges for 10m attempts.",
+  "core_projection": "For a statistic depending only on the core, retain the 10m both-core trials by integer rank thinning and simulate only that marginal.",
+  "residual_budget": "Run the core chain for 110 attempts. This changes the finite law.",
+  "metric": "The rich club above degree 3 is complete exactly when the residual seven-vertex core is its initial graph.",
+  "validation": "Exact full transitions for L=2, full one-step counts from representatives of each core state at L=353, all output graphs validated. No speed comparisons of complete output to projected output."
+}

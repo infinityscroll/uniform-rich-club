@@ -6,6 +6,10 @@ A Python and C++ research prototype for simple undirected NetworkX graphs. The m
 
 [Source of the 2,500 inputs](https://chrsmrrs.github.io/datasets/docs/datasets/) · [Full run](trial.jsonl) · [Accuracy](accuracy.json) · [Algorithms and proofs](method.md) · [Local design](DESIGN.md)
 
+## How far can a short run be from uniform?
+
+The [new PyG study](pyg/README.md) checks a different walk that counts attempted swaps. We tested the unmodified swap loop proposed in [PyG PR #10947](https://github.com/pyg-team/pytorch_geometric/pull/10947). It already warns that finite samples need not be uniform. On [IMDB-MULTI graph 387](pyg/MOVIES.md), the chance of a complete high-degree group after 600 attempts is **40.95%**. Uniform sampling gives **14.29%**. The exact calculation applies to 27 of the 2,500 benchmark rows. We also give a [connected sparse example](pyg/SPARSE.md), a [degree-only diagnostic](pyg/split.py) and a way to skip ineffective attempts while preserving the finite distribution.
+
 ## A seven-vertex test with no dependencies
 
 Run `python3 seven.py` with no dependencies. Five actors form a clique and two others share one edge. There are exactly 21 labeled graphs with those degrees. Only the observed graph has all ten possible links among the five high-degree actors, giving a uniform upper tail of **1/21**. It also has 20 possible successful switches, while every other realization has eight. A walk that counts only successful switches therefore assigns that graph **20/(20 + 20 × 8) = 1/9** of its stationary mass. The [standalone calculation](seven.py) enumerates the states and counts their neighbors.
