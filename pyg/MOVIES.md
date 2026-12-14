@@ -37,3 +37,17 @@ Of 2,500 rows, 27 matched the family and comprised 11 types. For the 2,473 other
 [Per-row counts and exact endpoint enclosures](movies_results.json) and the [follow-up protocol](movies_plan.json) accompany this table. Reproduce with `python3 -B movies.py`. It uses CPU PyTorch, the [pinned PR kernel](README.md), and the two public TU archives. If the local archives are absent, the script downloads the originals into memory and checks their SHA-256 digests before reading.
 
 A replay on CPU PyTorch 2.9.1 after changing the optional local data directory reproduced the original 2.9.0 per-row counts and endpoint calculations. The stored JSON reflects the replay.
+
+## Test the public PyG function
+
+The [review example](https://github.com/pyg-team/pytorch_geometric/pull/10947#issuecomment-7691786270) uses a relabeling of IMDB-MULTI graph 387. Seven vertices are adjacent to all others. Five vertices remain, forming a triangle and an edge. Returning the edge between the two degree-eight vertices is equivalent to returning the original (unordered) edge set. The 12-vertex graph has 60 undirected edges.
+
+[public_api.py](public_api.py) uses the actual PR checkout. In an environment with PyTorch and PyG dependencies, point PYTHONPATH at the [pinned revision](https://github.com/Raptorly1/pytorch_geometric/tree/5022205cc0fe677f78b55d76cbe636f3974afc9a). The script checks the hash of the imported augmentation module and needs no network access. Passing the optional original TU archive also checks the relabeling with PyG’s own reader.
+
+~~~sh
+PYTHONPATH=/path/to/pytorch_geometric python3 -B public_api.py /path/to/IMDB-MULTI.zip
+~~~
+
+With CPU PyTorch 2.9.1, the public function returned the starting edge set on 2,062 of 5,000 relabeled trials with seed 387. With the original labels and seed 1105287 it returned it on 2,091 of 5,000 trials, matching the earlier inner-loop count. The seeds and edge orders differ across those two runs.
+
+A separate deterministic test in the same script supplies all 7,200 ordered pair and orientation choices to the original swap routine from each of the seven states. Exactly 12 choices move away from the initial state and two return to it from each alternative. All 50,400 transitions stay in the catalogue and the transition count matrix is symmetric. Integer comparisons at attempts 2,286 and 2,287 verify when this event first comes within one percentage point of its uniform probability.
