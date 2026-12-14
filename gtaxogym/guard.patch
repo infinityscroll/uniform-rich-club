@@ -1,0 +1,7 @@
+--- a/gtaxogym/transform/perturbations/standard.py
++++ b/gtaxogym/transform/perturbations/standard.py
+@@ -133,2 +133,4 @@
+             edge2 = self._sample_edge(rng, n_edges, rewired_ind, wr)
++            if edge1 == edge2:
++                continue
+             node11, node12 = edges_ary[edge1]

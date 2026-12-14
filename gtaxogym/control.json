@@ -1,0 +1,196 @@
+{
+  "witness": {
+    "seed": 10,
+    "ranks": [
+      3,
+      3,
+      0
+    ],
+    "input": [
+      [
+        0,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        1,
+        2,
+        3,
+        0,
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "output": [
+      [
+        0,
+        2,
+        1,
+        3,
+        1,
+        3,
+        2,
+        3
+      ],
+      [
+        1,
+        3,
+        2,
+        3,
+        0,
+        2,
+        1,
+        3
+      ]
+    ],
+    "fixed": [
+      [
+        0,
+        2,
+        1,
+        0,
+        1,
+        3,
+        2,
+        3
+      ],
+      [
+        1,
+        3,
+        2,
+        3,
+        0,
+        2,
+        1,
+        0
+      ]
+    ],
+    "before": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "after": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "guard": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "results": [
+    {
+      "dataset": "IMDB-BINARY",
+      "graphs": 1000,
+      "seed": 0,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 854,
+      "repeated_nonloop": 1000,
+      "simple_degrees_changed": 1000
+    },
+    {
+      "dataset": "IMDB-BINARY",
+      "graphs": 1000,
+      "seed": 1,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 894,
+      "repeated_nonloop": 999,
+      "simple_degrees_changed": 1000
+    },
+    {
+      "dataset": "IMDB-BINARY",
+      "graphs": 1000,
+      "seed": 2,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 844,
+      "repeated_nonloop": 998,
+      "simple_degrees_changed": 1000
+    },
+    {
+      "dataset": "IMDB-BINARY",
+      "graphs": 1000,
+      "seed": 3,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 868,
+      "repeated_nonloop": 999,
+      "simple_degrees_changed": 1000
+    },
+    {
+      "dataset": "IMDB-BINARY",
+      "graphs": 1000,
+      "seed": 4,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 825,
+      "repeated_nonloop": 999,
+      "simple_degrees_changed": 1000
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "graphs": 1500,
+      "seed": 0,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 1006,
+      "repeated_nonloop": 1487,
+      "simple_degrees_changed": 1488
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "graphs": 1500,
+      "seed": 1,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 1269,
+      "repeated_nonloop": 1492,
+      "simple_degrees_changed": 1499
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "graphs": 1500,
+      "seed": 2,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 1340,
+      "repeated_nonloop": 1492,
+      "simple_degrees_changed": 1499
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "graphs": 1500,
+      "seed": 3,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 1370,
+      "repeated_nonloop": 1495,
+      "simple_degrees_changed": 1500
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "graphs": 1500,
+      "seed": 4,
+      "degrees_changed": 0,
+      "degree_multiset_changed": 0,
+      "self_loop": 1024,
+      "repeated_nonloop": 1494,
+      "simple_degrees_changed": 1498
+    }
+  ]
+}
