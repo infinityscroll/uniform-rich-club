@@ -1,0 +1,10 @@
+{
+  "exact_chain_checks": {
+    "conditional_paths": 122820,
+    "inequalities": 228
+  },
+  "atlas_checks": {
+    "graphs": 1253,
+    "score_counts": 4573
+  }
+}

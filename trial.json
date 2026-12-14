@@ -1,0 +1,44 @@
+{
+  "IMDB-BINARY": {
+    "status": {
+      "returned": 698,
+      "attempt_limit": 302
+    },
+    "uniform_undefined": 0,
+    "method": {
+      "constant": {
+        "attempt_limit": 149,
+        "returned": 28
+      },
+      "exact": {
+        "attempt_limit": 83,
+        "returned": 122
+      },
+      "sample": {
+        "returned": 548,
+        "attempt_limit": 70
+      }
+    }
+  },
+  "IMDB-MULTI": {
+    "status": {
+      "attempt_limit": 1006,
+      "returned": 494
+    },
+    "uniform_undefined": 0,
+    "method": {
+      "constant": {
+        "attempt_limit": 825,
+        "returned": 75
+      },
+      "exact": {
+        "attempt_limit": 128,
+        "returned": 154
+      },
+      "sample": {
+        "returned": 265,
+        "attempt_limit": 53
+      }
+    }
+  }
+}

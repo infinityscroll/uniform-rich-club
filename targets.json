@@ -1,0 +1,435 @@
+[
+  {
+    "dataset": "IMDB-BINARY",
+    "id": 1,
+    "n": 19,
+    "core": 19,
+    "threshold_core": 5,
+    "seed": 102477,
+    "N": 5000,
+    "burn": 4617,
+    "stride": 171,
+    "state_bound_bits": 109,
+    "raw_fixed_rms": 0.00816578226519011,
+    "score": {
+      "edges": 28,
+      "tail_count": 0,
+      "raw": 0.0,
+      "p": 0.002040123837412775,
+      "shift": 0.002040123837412775,
+      "h": 5,
+      "levels": 17,
+      "p_fixed_rms": 0.010205906102603772
+    }
+  },
+  {
+    "dataset": "IMDB-BINARY",
+    "id": 146,
+    "n": 7,
+    "core": 7,
+    "threshold_core": 1,
+    "seed": 102622,
+    "exact": {
+      "threshold": 6,
+      "k_high_core": 5,
+      "x": 45,
+      "hist": {
+        "44": [
+          20,
+          160
+        ],
+        "45": [
+          1,
+          20
+        ]
+      },
+      "uniform": {
+        "weight": 21,
+        "mean": "925/21",
+        "ratio": "189/185",
+        "tail": "1/21"
+      },
+      "success": {
+        "weight": 180,
+        "mean": "397/9",
+        "ratio": "405/397",
+        "tail": "1/9"
+      }
+    },
+    "networkx": "Maximum number of swap attempts (56000) exceeded before desired swaps achieved (5600).",
+    "N": 100000,
+    "burn": 252,
+    "stride": 21,
+    "state_bound_bits": 11,
+    "raw_fixed_rms": 0.0018257509870703201,
+    "score": {
+      "edges": 10,
+      "tail_count": 4787,
+      "raw": 0.04787,
+      "p": 0.047988522742578275,
+      "shift": 0.00011852274257826933,
+      "h": 6,
+      "levels": 2,
+      "p_fixed_rms": 0.0019442737296494776
+    },
+    "error": 0.0002509523809523864
+  },
+  {
+    "dataset": "IMDB-BINARY",
+    "id": 270,
+    "n": 7,
+    "core": 7,
+    "threshold_core": 1,
+    "seed": 102746,
+    "exact": {
+      "threshold": 6,
+      "k_high_core": 5,
+      "x": 45,
+      "hist": {
+        "44": [
+          20,
+          160
+        ],
+        "45": [
+          1,
+          20
+        ]
+      },
+      "uniform": {
+        "weight": 21,
+        "mean": "925/21",
+        "ratio": "189/185",
+        "tail": "1/21"
+      },
+      "success": {
+        "weight": 180,
+        "mean": "397/9",
+        "ratio": "405/397",
+        "tail": "1/9"
+      }
+    },
+    "networkx": "Maximum number of swap attempts (56000) exceeded before desired swaps achieved (5600).",
+    "N": 100000,
+    "burn": 252,
+    "stride": 21,
+    "state_bound_bits": 11,
+    "raw_fixed_rms": 0.0018257509870703201,
+    "score": {
+      "edges": 10,
+      "tail_count": 4749,
+      "raw": 0.04749,
+      "p": 0.04760852274257828,
+      "shift": 0.00011852274257826933,
+      "h": 6,
+      "levels": 2,
+      "p_fixed_rms": 0.0019442737296494776
+    },
+    "error": -0.0001290476190476189
+  },
+  {
+    "dataset": "IMDB-BINARY",
+    "id": 398,
+    "n": 7,
+    "core": 7,
+    "threshold_core": 1,
+    "seed": 102874,
+    "exact": {
+      "threshold": 6,
+      "k_high_core": 5,
+      "x": 45,
+      "hist": {
+        "44": [
+          20,
+          160
+        ],
+        "45": [
+          1,
+          20
+        ]
+      },
+      "uniform": {
+        "weight": 21,
+        "mean": "925/21",
+        "ratio": "189/185",
+        "tail": "1/21"
+      },
+      "success": {
+        "weight": 180,
+        "mean": "397/9",
+        "ratio": "405/397",
+        "tail": "1/9"
+      }
+    },
+    "networkx": "Maximum number of swap attempts (56000) exceeded before desired swaps achieved (5600).",
+    "N": 100000,
+    "burn": 252,
+    "stride": 21,
+    "state_bound_bits": 11,
+    "raw_fixed_rms": 0.0018257509870703201,
+    "score": {
+      "edges": 10,
+      "tail_count": 4783,
+      "raw": 0.04783,
+      "p": 0.04794852274257828,
+      "shift": 0.00011852274257826933,
+      "h": 6,
+      "levels": 2,
+      "p_fixed_rms": 0.0019442737296494776
+    },
+    "error": 0.0002109523809523811
+  },
+  {
+    "dataset": "IMDB-BINARY",
+    "id": 453,
+    "n": 135,
+    "core": 135,
+    "threshold_core": 14,
+    "seed": 102929,
+    "N": 5000,
+    "burn": 6304365,
+    "stride": 9045,
+    "state_bound_bits": 3875,
+    "raw_fixed_rms": 0.00816578226519011,
+    "score": {
+      "edges": 733,
+      "tail_count": 0,
+      "raw": 0.0,
+      "p": 0.002336654221147987,
+      "shift": 0.002336654221147987,
+      "h": 6,
+      "levels": 257,
+      "p_fixed_rms": 0.010502436486338983
+    }
+  },
+  {
+    "dataset": "IMDB-MULTI",
+    "id": 10,
+    "n": 21,
+    "core": 21,
+    "threshold_core": 4,
+    "seed": 112486,
+    "N": 5000,
+    "burn": 5880,
+    "stride": 210,
+    "state_bound_bits": 119,
+    "raw_fixed_rms": 0.00816578226519011,
+    "score": {
+      "edges": 30,
+      "tail_count": 0,
+      "raw": 0.0,
+      "p": 0.002040123837412775,
+      "shift": 0.002040123837412775,
+      "h": 5,
+      "levels": 17,
+      "p_fixed_rms": 0.010205906102603772
+    }
+  },
+  {
+    "dataset": "IMDB-MULTI",
+    "id": 134,
+    "n": 7,
+    "core": 7,
+    "threshold_core": 1,
+    "seed": 112610,
+    "exact": {
+      "threshold": 2,
+      "k_high_core": 5,
+      "x": 15,
+      "hist": {
+        "14": [
+          20,
+          160
+        ],
+        "15": [
+          1,
+          20
+        ]
+      },
+      "uniform": {
+        "weight": 21,
+        "mean": "295/21",
+        "ratio": "63/59",
+        "tail": "1/21"
+      },
+      "success": {
+        "weight": 180,
+        "mean": "127/9",
+        "ratio": "135/127",
+        "tail": "1/9"
+      }
+    },
+    "networkx": "Maximum number of swap attempts (18000) exceeded before desired swaps achieved (1800).",
+    "N": 100000,
+    "burn": 252,
+    "stride": 21,
+    "state_bound_bits": 11,
+    "raw_fixed_rms": 0.0018257509870703201,
+    "score": {
+      "edges": 10,
+      "tail_count": 4825,
+      "raw": 0.04825,
+      "p": 0.048368522742578274,
+      "shift": 0.00011852274257826933,
+      "h": 6,
+      "levels": 2,
+      "p_fixed_rms": 0.0019442737296494776
+    },
+    "error": 0.0006309523809523848
+  },
+  {
+    "dataset": "IMDB-MULTI",
+    "id": 606,
+    "n": 7,
+    "core": 7,
+    "threshold_core": 1,
+    "seed": 113082,
+    "exact": {
+      "threshold": 2,
+      "k_high_core": 5,
+      "x": 15,
+      "hist": {
+        "14": [
+          20,
+          160
+        ],
+        "15": [
+          1,
+          20
+        ]
+      },
+      "uniform": {
+        "weight": 21,
+        "mean": "295/21",
+        "ratio": "63/59",
+        "tail": "1/21"
+      },
+      "success": {
+        "weight": 180,
+        "mean": "127/9",
+        "ratio": "135/127",
+        "tail": "1/9"
+      }
+    },
+    "networkx": "Maximum number of swap attempts (18000) exceeded before desired swaps achieved (1800).",
+    "N": 100000,
+    "burn": 252,
+    "stride": 21,
+    "state_bound_bits": 11,
+    "raw_fixed_rms": 0.0018257509870703201,
+    "score": {
+      "edges": 10,
+      "tail_count": 4779,
+      "raw": 0.04779,
+      "p": 0.04790852274257828,
+      "shift": 0.00011852274257826933,
+      "h": 6,
+      "levels": 2,
+      "p_fixed_rms": 0.0019442737296494776
+    },
+    "error": 0.00017095238095238274
+  },
+  {
+    "dataset": "IMDB-MULTI",
+    "id": 880,
+    "n": 7,
+    "core": 7,
+    "threshold_core": 1,
+    "seed": 113356,
+    "exact": {
+      "threshold": 2,
+      "k_high_core": 5,
+      "x": 15,
+      "hist": {
+        "14": [
+          20,
+          160
+        ],
+        "15": [
+          1,
+          20
+        ]
+      },
+      "uniform": {
+        "weight": 21,
+        "mean": "295/21",
+        "ratio": "63/59",
+        "tail": "1/21"
+      },
+      "success": {
+        "weight": 180,
+        "mean": "127/9",
+        "ratio": "135/127",
+        "tail": "1/9"
+      }
+    },
+    "networkx": "Maximum number of swap attempts (18000) exceeded before desired swaps achieved (1800).",
+    "N": 100000,
+    "burn": 252,
+    "stride": 21,
+    "state_bound_bits": 11,
+    "raw_fixed_rms": 0.0018257509870703201,
+    "score": {
+      "edges": 10,
+      "tail_count": 4803,
+      "raw": 0.04803,
+      "p": 0.048148522742578276,
+      "shift": 0.00011852274257826933,
+      "h": 6,
+      "levels": 2,
+      "p_fixed_rms": 0.0019442737296494776
+    },
+    "error": 0.00041095238095238684
+  },
+  {
+    "dataset": "IMDB-MULTI",
+    "id": 1453,
+    "n": 9,
+    "core": 9,
+    "threshold_core": 1,
+    "seed": 113929,
+    "exact": {
+      "threshold": 5,
+      "k_high_core": 7,
+      "x": 55,
+      "hist": {
+        "54": [
+          42,
+          504
+        ],
+        "55": [
+          1,
+          42
+        ]
+      },
+      "uniform": {
+        "weight": 43,
+        "mean": "2323/43",
+        "ratio": "2365/2323",
+        "tail": "1/43"
+      },
+      "success": {
+        "weight": 546,
+        "mean": "703/13",
+        "ratio": "715/703",
+        "tail": "1/13"
+      }
+    },
+    "networkx": "Maximum number of swap attempts (64000) exceeded before desired swaps achieved (6400).",
+    "N": 100000,
+    "burn": 468,
+    "stride": 36,
+    "state_bound_bits": 17,
+    "raw_fixed_rms": 0.0018257509870703201,
+    "score": {
+      "edges": 21,
+      "tail_count": 2382,
+      "raw": 0.02382,
+      "p": 0.02393852271161501,
+      "shift": 0.00011852271161500542,
+      "h": 6,
+      "levels": 2,
+      "p_fixed_rms": 0.0019442736986862135
+    },
+    "error": 0.0005641860465116291
+  }
+]

@@ -1,0 +1,205 @@
+{
+  "splits": 1269,
+  "counts": {
+    "IMDB-BINARY": {
+      "graphs": 1000,
+      "outside": 344,
+      "evaluated": 479,
+      "splits": 725,
+      "affected": 720,
+      "constant": 177,
+      "primary": 3,
+      "crossing": 3
+    },
+    "IMDB-MULTI": {
+      "graphs": 1500,
+      "constant": 900,
+      "evaluated": 425,
+      "splits": 544,
+      "affected": 542,
+      "outside": 175,
+      "primary": 4,
+      "crossing": 4
+    }
+  },
+  "flips": [
+    {
+      "dataset": "IMDB-BINARY",
+      "id": 146,
+      "n": 12,
+      "core": 7,
+      "k_high": 5,
+      "x": 10,
+      "d": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "primary": true,
+      "uniform": "1/21",
+      "success": "1/9",
+      "size": 21,
+      "total_mobility": 180
+    },
+    {
+      "dataset": "IMDB-BINARY",
+      "id": 270,
+      "n": 12,
+      "core": 7,
+      "k_high": 5,
+      "x": 10,
+      "d": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "primary": true,
+      "uniform": "1/21",
+      "success": "1/9",
+      "size": 21,
+      "total_mobility": 180
+    },
+    {
+      "dataset": "IMDB-BINARY",
+      "id": 398,
+      "n": 12,
+      "core": 7,
+      "k_high": 5,
+      "x": 10,
+      "d": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "primary": true,
+      "uniform": "1/21",
+      "success": "1/9",
+      "size": 21,
+      "total_mobility": 180
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "id": 134,
+      "n": 8,
+      "core": 7,
+      "k_high": 5,
+      "x": 10,
+      "d": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "primary": true,
+      "uniform": "1/21",
+      "success": "1/9",
+      "size": 21,
+      "total_mobility": 180
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "id": 606,
+      "n": 8,
+      "core": 7,
+      "k_high": 5,
+      "x": 10,
+      "d": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "primary": true,
+      "uniform": "1/21",
+      "success": "1/9",
+      "size": 21,
+      "total_mobility": 180
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "id": 880,
+      "n": 8,
+      "core": 7,
+      "k_high": 5,
+      "x": 10,
+      "d": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "primary": true,
+      "uniform": "1/21",
+      "success": "1/9",
+      "size": 21,
+      "total_mobility": 180
+    },
+    {
+      "dataset": "IMDB-MULTI",
+      "id": 1453,
+      "n": 13,
+      "core": 9,
+      "k_high": 7,
+      "x": 21,
+      "d": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        1,
+        1
+      ],
+      "primary": true,
+      "uniform": "1/43",
+      "success": "1/13",
+      "size": 43,
+      "total_mobility": 546
+    }
+  ],
+  "max_delta": {
+    "dataset": "IMDB-BINARY",
+    "id": 89,
+    "n": 15,
+    "core": 6,
+    "k_high": 4,
+    "x": 6,
+    "d": [
+      3,
+      3,
+      3,
+      3,
+      1,
+      1
+    ],
+    "primary": true,
+    "uniform": "1/13",
+    "success": "1/7",
+    "size": 13,
+    "total_mobility": 84
+  },
+  "rmse": 0.0035614495003014634
+}
